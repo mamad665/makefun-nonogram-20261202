@@ -1841,7 +1841,7 @@ export function solvePuzzle(p: Puzzle, budget: number, resume: ResumeState | nul
   // refresh guidance, diversify LS, flip finish, LNS.
   for (let round = 1; round <= 4 && work.units < limit; round++) {
     if (!decState) decState = makeDecimation(p, grid);
-    const dec = runDecimation(p, decState, Math.min(limit, work.units + Math.max(Math.floor(budget * 0.55), Math.floor((limit - work.units) * 0.7))));
+    const dec = runDecimation(p, decState, Math.min(limit, work.units + Math.max(Math.floor(budget * 0.55), Math.floor((limit - work.units) * 0.85))));
     if (dec.solved && dec.grid) return { solved: true, grid: dec.grid, resume: null };
     if (work.units >= limit) break;
     const rowCostB = new Int32Array(H);
